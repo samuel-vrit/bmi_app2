@@ -1,10 +1,22 @@
-import 'package:bmi_app/bmi_page.dart';
+import 'package:bmi_app/screens/bmi_page.dart';
+import 'package:bmi_app/widgets/custom_button.dart';
+import 'package:bmi_app/widgets/shadow_container.dart';
 import 'package:flutter/material.dart';
 
 class ResultPage extends StatelessWidget {
-  const ResultPage({required this.calculatedBmi, super.key});
+  const ResultPage({
+    required this.calculatedBmi,
+    required this.rating,
+    required this.ratingColor,
+    required this.suggestion,
+    super.key,
+  });
 
   final String calculatedBmi;
+  final String rating;
+  final Color ratingColor;
+  final String suggestion;
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -40,9 +52,9 @@ class ResultPage extends StatelessWidget {
                     mainAxisAlignment: MainAxisAlignment.spaceAround,
                     children: [
                       Text(
-                        'Normal',
+                        rating,
                         style: TextStyle(
-                          color: Colors.green,
+                          color: ratingColor,
                           fontSize: 22,
                           fontWeight: FontWeight.bold,
                         ),
@@ -55,7 +67,8 @@ class ResultPage extends StatelessWidget {
                         ),
                       ),
                       Text(
-                        'You have normal body weight. Great job!',
+                        suggestion,
+                        textAlign: TextAlign.center,
                         style: TextStyle(
                           fontWeight: FontWeight.w700,
                           fontSize: 18,
@@ -66,6 +79,7 @@ class ResultPage extends StatelessWidget {
                 ),
               ),
               SizedBox(height: 10),
+
               CustomButton(
                 buttonText: 'Re-Calculate',
                 onTap: () {

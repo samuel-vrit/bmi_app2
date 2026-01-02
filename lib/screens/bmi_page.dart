@@ -1,6 +1,7 @@
-import 'dart:math';
-
-import 'package:bmi_app/bmi_calculator.dart';
+import 'package:bmi_app/constants/app_colors.dart';
+import 'package:bmi_app/controller/bmi_calculator.dart';
+import 'package:bmi_app/widgets/custom_button.dart';
+import 'package:bmi_app/widgets/shadow_container.dart';
 import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
@@ -69,22 +70,46 @@ class _BmiPageState extends State<BmiPage> {
                             Row(
                               mainAxisAlignment: MainAxisAlignment.center,
                               children: [
-                                RawMaterialButton(
-                                  onPressed: () {
-                                    age >= 100 ? age = 100 : age++;
+                                RoundedButton(
+                                  child: const Icon(
+                                    Icons.add,
+                                    color: AppColors.themeColor,
+                                  ),
 
+                                  onTap: () {
+                                    age >= 100 ? age = 100 : age++;
                                     setState(() {});
                                   },
-                                  elevation: 10,
-                                  fillColor: Colors.white,
-                                  shape: CircleBorder(),
-                                  constraints: BoxConstraints(
-                                    minWidth: 45,
-                                    minHeight: 45,
-                                  ),
-                                  child: const Icon(Icons.add),
                                 ),
                                 SizedBox(width: 16),
+                                RoundedButton(
+                                  onTap: () {
+                                    age <= 1 ? age = 1 : age--;
+                                    setState(() {});
+                                  },
+                                  child: const Icon(
+                                    Icons.remove,
+                                    color: AppColors.themeColor,
+                                  ),
+                                ),
+                                // RawMaterialButton(
+                                //   onPressed: () {
+                                //     age <= 1 ? age = 1 : age--;
+                                //     setState(() {});
+                                //   },
+                                //   elevation: 10,
+                                //   fillColor: Colors.white,
+                                //   shape: CircleBorder(),
+                                //   constraints: BoxConstraints(
+                                //     minWidth: 45,
+                                //     minHeight: 45,
+                                //   ),
+                                //   child: const Icon(
+                                //     Icons.remove,
+                                //     color: AppColors.themeColor,
+                                //   ),
+                                // ),
+
                                 // IconButton(
                                 //   style: TextButton.styleFrom(
                                 //     elevation: 5,
@@ -98,21 +123,6 @@ class _BmiPageState extends State<BmiPage> {
                                 //     color: Color(0xff586ee6),
                                 //   ),
                                 // ),
-                                RawMaterialButton(
-                                  onPressed: () {
-                                    age <= 1 ? age = 1 : age--;
-
-                                    setState(() {});
-                                  },
-                                  elevation: 10,
-                                  fillColor: Colors.white,
-                                  shape: CircleBorder(),
-                                  constraints: BoxConstraints(
-                                    minWidth: 45,
-                                    minHeight: 45,
-                                  ),
-                                  child: const Icon(Icons.remove),
-                                ),
                               ],
                             ),
                           ],
@@ -210,7 +220,7 @@ class _BmiPageState extends State<BmiPage> {
                         height: 100,
                         // height: 100,
                         decoration: BoxDecoration(
-                          color: Color(0xff586EE6),
+                          color: AppColors.themeColor,
                           borderRadius: BorderRadius.circular(20),
                         ),
                         child: RotatedBox(
@@ -304,20 +314,30 @@ class _BmiPageState extends State<BmiPage> {
               CustomButton(
                 buttonText: 'Calculate',
                 onTap: () {
+                  //calculate bmi
+
                   var bmiCalculator = BmiCalculator(
                     height: height,
                     weight: weight.toInt(),
                   );
 
-                  var bmi = bmiCalculator.calculateBmi();
+                  double calculatedBmi = bmiCalculator.calculateBmi();
 
-                  var rating = bmiCalculator.getRateing();
+                  String rating = bmiCalculator.getRating();
+
+                  Color ratingColor = bmiCalculator.getColor();
+
+                  String suggestion = bmiCalculator.getSuggestion();
 
                   Navigator.push(
                     context,
                     MaterialPageRoute(
-                      builder: (context) =>
-                          ResultPage(calculatedBmi: bmi.toStringAsFixed(1)),
+                      builder: (context) => ResultPage(
+                        calculatedBmi: calculatedBmi.toStringAsFixed(1),
+                        rating: rating,
+                        ratingColor: ratingColor,
+                        suggestion: suggestion,
+                      ),
                     ),
                   );
                 },
@@ -330,67 +350,19 @@ class _BmiPageState extends State<BmiPage> {
   }
 }
 
-class CustomButton extends StatelessWidget {
-  const CustomButton({required this.buttonText, this.onTap, super.key});
-
-  final String buttonText;
-
-  final void Function()? onTap;
-
-  @override
-  Widget build(BuildContext context) {
-    return GestureDetector(
-      onTap: onTap,
-      child: Container(
-        width: double.infinity,
-        height: 80,
-        decoration: BoxDecoration(
-          color: Color(0xff586EE6),
-          borderRadius: BorderRadius.circular(20),
-        ),
-        child: Center(
-          child: Text(
-            buttonText,
-            style: TextStyle(
-              color: Colors.white,
-              fontWeight: FontWeight.w800,
-              fontSize: 32,
-            ),
-          ),
-        ),
-      ),
-    );
-  }
-}
-
-class ShadowContainer extends StatelessWidget {
-  const ShadowContainer({
-    required this.child,
-    this.shadowColor = Colors.red,
-    this.height,
-    this.width,
-    super.key,
-  });
+class RoundedButton extends StatelessWidget {
+  const RoundedButton({required this.child, required this.onTap, super.key});
 
   final Widget child;
-  final Color shadowColor;
-  final double? height;
-  final double? width;
-
+  final void Function()? onTap;
   @override
   Widget build(BuildContext context) {
-    return Container(
-      height: height,
-      width: width,
-      padding: EdgeInsets.all(12),
-      // constraints: BoxConstraints(maxHeight: 100),
-      decoration: BoxDecoration(
-        borderRadius: BorderRadius.circular(12),
-        color: Colors.white,
-        boxShadow: [
-          BoxShadow(color: shadowColor, offset: Offset(5, 5), blurRadius: 10),
-        ],
-      ),
+    return RawMaterialButton(
+      onPressed: onTap,
+      elevation: 10,
+      fillColor: Colors.white,
+      shape: CircleBorder(),
+      constraints: BoxConstraints(minWidth: 45, minHeight: 45),
       child: child,
     );
   }

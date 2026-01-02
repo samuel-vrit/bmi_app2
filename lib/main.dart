@@ -1,5 +1,5 @@
-import 'package:bmi_app/bmi_page.dart';
-import 'package:bmi_app/result_page.dart';
+import 'package:bmi_app/screens/bmi_page.dart';
+import 'package:bmi_app/screens/result_page.dart';
 import 'package:flutter/material.dart';
 
 void main() {
@@ -22,23 +22,3 @@ class MyApp extends StatelessWidget {
     );
   }
 }
-
-// ShadowContainer(
-// child: Column(
-// children: [
-// Expanded(
-// child: ListWheelScrollView.useDelegate(
-// itemExtent: 50,
-// childDelegate: ListWheelChildBuilderDelegate(
-// builder: (context, index) {
-// return Text(
-// index.toString(),
-// style: TextStyle(color: Colors.black),
-// );
-// },
-// ),
-// ),
-// ),
-// ],
-// ),
-// ),
